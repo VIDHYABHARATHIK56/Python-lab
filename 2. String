@@ -1,0 +1,53 @@
+def strlen(str):
+    counter=0
+    while str[counter:]:
+        counter+=1
+    return counter
+
+def strrev(str):
+    rstr=""
+    l=strlen(str)
+    while l>0:
+        rstr=rstr+str[l-1]
+        l=l-1
+    return rstr
+
+def strcat(str1,str2):
+    return (str1,str2)
+
+def strcmp(str1,str2):
+    if str1==str2:
+        print(str1 + " and " + str2 + " are same")
+    elif str1>str2:
+        print(str1 + " comes after " + str2 + " in the Dictionary")
+    else:
+        print(ste1 + " comes before " + str2 + " in the Dictionary")
+
+print("String Functions:")
+print("1. string Length")
+print("2. string Reverse")
+print("3. String Concatenation")
+print("4. String Comparison")
+print("5. Exit")
+
+while(1):
+    n=int(input("Enter your choice: "))
+    if(n==1):
+        str=input("Enter a string: ")
+        print("Length of the string is:", strlen(str))
+    elif(n==2):
+        str=input("Enter a string: ")
+        print("Reversed string is:", strrev(str))
+    elif(n==3):
+        str1=input("Enter the 1st string: ")
+        str2=input("Enter the 2nd string: ")
+        print("Concatenated string is:", strcat(str1, str2))
+    elif(n==4):
+        str1=input("Enter the 1st string: ")
+        str2=input("Enter the 2nd string: ")
+        strcat(str1, str2)
+    elif(n==5):
+        print("Exited")
+        break
+    else:
+        print("Invalid Choice")
