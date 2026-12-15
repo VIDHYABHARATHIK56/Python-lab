@@ -1,0 +1,20 @@
+class Student:
+    
+    def studentDetails(s):
+        s.rollno=input("Enter rollno: ")
+        s.name=input("Enter name: ")
+        s.pm=int(input("Physics mark: "))
+        s.cm=int(input("Chemistry mark: "))
+        s.mm=int(input("Maths mark: "))
+class sDetails(Student):
+    def result(s):
+        s.percentage=(int)((s.pm+s.cm+s.mm)/300*100)
+        print(s.rollno, s.name, s.percentage)
+s1=sDetails()
+s1.studentDetails()
+print("Result: ")
+s1.result()
+if(s1.percentage>70):
+    s1.pm+=9
+print("Result after adding grace mark...")
+s1.result()
