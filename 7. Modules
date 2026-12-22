@@ -1,0 +1,68 @@
+File 1: details.py 
+
+customers = []
+
+def add_customer():
+    print("...Add Customer...")
+    name = input("Enter name:")
+    age = int(input("Enter age:"))
+    city = input("Enter city:")
+
+    customer = {
+        "Name": name,
+        "Age": age,
+        "City": city
+    }
+
+    customers.append(customer)
+    print("Customer added successfully")
+
+def view_customer():
+    print("...Customer Details...")
+
+    if len(customers) == 0:
+        print("No customers found!")
+    else:
+        for customer in customers:
+            print(customer)
+
+def delete_customer():
+    age = int(input("Enter age to delete:"))
+
+    for customer in customers:
+        if customer["Age"] == age:
+            customers.remove(customer)
+            print("Customer deleted successfully")
+            break
+    else:
+        print("Customer not found!")
+File 2: main.py 
+
+from customer import details
+
+while True:
+    print("\n.....Customer Management.....")
+    print("1.Add customer")
+    print("2.View customer")
+    print("3.Delete Customer")
+    print("4.Exit")
+
+    ch = int(input("Enter your choice:"))
+
+   
+ if ch == 1:
+        details.add_customer()
+
+    elif ch == 2:
+        details.view_customer()
+
+    elif ch == 3:
+        details.delete_customer()
+
+    elif ch == 4:
+        print("Exit")
+        break
+
+    else:
+        print("Wrong choice")
+
