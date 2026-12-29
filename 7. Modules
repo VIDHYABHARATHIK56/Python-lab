@@ -36,6 +36,7 @@ def delete_customer():
             break
     else:
         print("Customer not found!")
+        
 File 2: main.py 
 
 from customer import details
