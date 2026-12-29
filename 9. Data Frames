@@ -1,0 +1,54 @@
+import pandas as pd
+
+# 1. DataFrame Creation
+data1 = {
+    'ID': [1, 2, 3, 4, 5],
+    'Name': ['Arun', 'Bala', 'Cathy', 'David', 'Esha'],
+    'Age': [20, 21, 19, 22, 20],
+    'Department': ['CSE', 'IT', 'CSE', 'ECE', 'IT'],
+    'Marks': [85, 90, 78, 88, 95]
+}
+
+df1 = pd.DataFrame(data1)
+
+print("Original DataFrame:")
+print(df1)
+
+# 2. DataFrame Inspection
+print("\nFirst 5 Rows:")
+print(df1.head())
+
+print("\nDataFrame Information:")
+print(df1.info())
+
+print("\nStatistical Description:")
+print(df1.describe())
+
+# 3. Sorting
+print("\nSorting by Marks:")
+print(df1.sort_values(by='Marks'))
+
+# 4. Filtering
+print("\nStudents with Marks Greater than 85:")
+print(df1[df1['Marks'] > 85])
+
+# 5. Merging
+data2 = {
+    'ID': [1, 2, 3, 4, 5],
+    'City': ['Chennai', 'Coimbatore', 'Madurai',
+             'Salem', 'Trichy']
+}
+
+df2 = pd.DataFrame(data2)
+
+merged_df = pd.merge(df1, df2, on='ID')
+
+print("\nMerged DataFrame:")
+print(merged_df)
+
+# 6. Grouping
+print("\nDepartment-wise Average Marks:")
+print(df1.groupby('Department')['Marks'].mean())
+
+print("\nDepartment-wise Student Count:")
+print(df1.groupby('Department')['Name'].count())
